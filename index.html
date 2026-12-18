@@ -70,7 +70,7 @@
     box-shadow: 0 8px 18px rgba(106, 79, 216, .30);
   }
   .pill-title span { display: none; }
-  .stage { position: relative; width: 100%; aspect-ratio: 340 / 290; }
+  .stage { position: relative; width: 100%; aspect-ratio: 340 / 300; }
   .stage > svg.arrows { position: absolute; inset: 0; width: 100%; height: 100%; }
   .mem { position: absolute; transform: translate(-50%, -50%); text-align: center; width: 90px; }
   .mem .av { width: 78px; height: 78px; margin: 0 auto; border-radius: 50%; border: 3px solid; overflow: hidden; background: #fff; }
@@ -81,11 +81,11 @@
   .m-桃 .av { border-color: #cdbdf0; } .m-桃 .tag { background: var(--purple-soft); }
   .bubble {
     position: absolute; transform: translate(-50%, -50%); text-align: center;
-    padding: 8px 14px; border-radius: 18px; white-space: nowrap; min-width: 118px;
+    padding: 8px 14px; border-radius: 18px; white-space: nowrap; min-width: 104px;
     box-shadow: 0 6px 16px rgba(40,30,90,.08);
   }
   .bubble .who { font-size: 13px; }
-  .bubble .amt { font-size: 28px; font-weight: 800; line-height: 1.15; }
+  .bubble .amt { font-size: 25px; font-weight: 800; line-height: 1.15; }
   .bubble.b-佩 { background: var(--pink-soft); color: #6c3a4b; }
   .bubble.b-佩 .amt { color: var(--pink); }
   .bubble.b-萱 { background: var(--blue-soft); color: #34508f; }
@@ -139,6 +139,63 @@
   nav.bar button { border: 0; background: none; font: inherit; color: var(--muted); border-radius: 28px; padding: 8px 0 6px; cursor: pointer; display: grid; justify-items: center; gap: 2px; font-size: 14px; font-weight: 600; }
   nav.bar button svg { width: 30px; height: 30px; }
   nav.bar button[aria-current="page"] { background: var(--purple-soft); color: var(--purple); }
+
+  .summary { grid-template-columns: auto 1fr !important; }
+  #summary-items { display: flex !important; overflow-x: auto; scrollbar-width: none; }
+  #summary-items::-webkit-scrollbar { display: none; }
+  .sitem { flex: 1 0 70px; }
+  .bubble.b-桃 { background: var(--purple-soft); color: #4a3a86; }
+  .bubble.b-桃 .amt { color: var(--purple-d); }
+  .done { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; font-weight: 700; color: var(--purple-d); }
+  .fab {
+    position: fixed; bottom: calc(max(10px, env(safe-area-inset-bottom)) + 84px);
+    right: max(18px, calc(50% - 230px + 18px)); z-index: 11;
+    width: 58px; height: 58px; border-radius: 50%; border: 0; cursor: pointer; color: #fff;
+    background: linear-gradient(135deg, #8d72f0, #6a4fd8); box-shadow: 0 10px 22px rgba(106,79,216,.4);
+    display: grid; place-items: center;
+  }
+  .fab svg { width: 28px; height: 28px; }
+  .overlay { position: fixed; inset: 0; background: rgba(30,22,70,.42); z-index: 30; display: flex; align-items: flex-end; justify-content: center; }
+  .sheet { width: min(460px, 100%); background: #fff; border-radius: 26px 26px 0 0; padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); max-height: 92vh; overflow-y: auto; box-shadow: 0 -10px 40px rgba(30,22,70,.25); }
+  .sheet h2 { margin: 0 0 14px; font-size: 19px; }
+  .field { margin-bottom: 14px; }
+  .field > label, .field > .lbl { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+  .field input[type=text], .field input[type=number], .field input[type=date] {
+    width: 100%; font: inherit; font-size: 17px; color: var(--ink); padding: 12px 14px;
+    border: 1.5px solid #e4def2; border-radius: 14px; background: #faf9fe; outline: none;
+  }
+  .field input:focus { border-color: var(--purple); background: #fff; }
+  .amount-wrap { position: relative; }
+  .amount-wrap span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-weight: 700; color: var(--muted); }
+  .amount-wrap input { padding-left: 30px !important; }
+  .payers { display: flex; gap: 8px; }
+  .payers label { flex: 1; margin: 0; }
+  .payers input { position: absolute; opacity: 0; pointer-events: none; }
+  .payers span { display: block; text-align: center; padding: 11px 0; border-radius: 14px; font-weight: 700; font-size: 16px; border: 2px solid transparent; cursor: pointer; }
+  .payers .pp-小佩 { background: var(--pink-soft); color: var(--pink); }
+  .payers .pp-小萱 { background: var(--blue-soft); color: var(--blue); }
+  .payers .pp-小桃 { background: var(--purple-soft); color: var(--purple-d); }
+  .payers input:checked + span { border-color: currentColor; box-shadow: 0 0 0 3px rgba(122,95,199,.12); }
+  .err { color: #d23b64; font-size: 13.5px; min-height: 18px; margin: -4px 0 8px; }
+  .actions { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; }
+  .actions button { font: inherit; font-weight: 700; font-size: 16px; border: 0; border-radius: 16px; padding: 14px 0; cursor: pointer; }
+  .btn-cancel { background: #f0edf8; color: var(--muted); }
+  .btn-save { background: linear-gradient(135deg, #8d72f0, #6a4fd8); color: #fff; box-shadow: 0 8px 18px rgba(106,79,216,.3); }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { display: flex; align-items: center; gap: 8px; padding: 5px 14px 5px 5px; border-radius: 999px; font-weight: 700; font-size: 15px; }
+  .chips .av { width: 32px; height: 32px; border-radius: 50%; overflow: hidden; border: 2px solid; background: #fff; }
+  .chips .av svg { width: 100%; height: 100%; }
+  .add-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+  .add-row input { min-width: 0; }
+  .add-row button { font: inherit; font-weight: 700; font-size: 15px; border: 0; border-radius: 14px; padding: 0 18px; cursor: pointer; }
+  .note { font-size: 12.5px; color: var(--muted); margin: 2px 0 14px; }
+  .xfer-list { margin: 8px 6px 4px; padding: 0; list-style: none; }
+  .xfer-list li { display: flex; justify-content: space-between; padding: 7px 4px; border-top: 1px solid var(--line); font-weight: 700; font-size: 15px; }
+  .stage.dense .mem { width: 70px; }
+  .stage.dense .mem .av { width: 58px; height: 58px; border-width: 2.5px; }
+  .stage.dense .mem .tag { font-size: 13px; padding: 2px 12px; margin-top: -5px; }
+  .bubble.sm { min-width: 82px; padding: 5px 9px; border-radius: 14px; }
+  .bubble.sm .who { font-size: 11px; } .bubble.sm .amt { font-size: 17px; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -154,9 +211,9 @@
       <div class="ul"></div>
       <p>一起住，更輕鬆！</p>
     </div>
-    <span class="icon-btn" aria-hidden="true">
+    <button class="icon-btn" id="gear" type="button" aria-label="設定">
       <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="16" cy="16" r="4.5"/><path d="M16 3.5l2.2 2.9 3.6-.9 1 3.5 3.5 1-.9 3.6 2.9 2.2-2.9 2.2.9 3.6-3.5 1-1 3.5-3.6-.9L16 28.5l-2.2-2.9-3.6.9-1-3.5-3.5-1 .9-3.6L3.7 16l2.9-2.2-.9-3.6 3.5-1 1-3.5 3.6.9z"/></svg>
-    </span>
+    </button>
   </header>
 
   <!-- 首頁 -->
@@ -169,6 +226,7 @@
     <section class="card settle" aria-label="結算結果">
       <div class="pill-title"><span>✦</span>結算結果<span>✦</span></div>
       <div class="stage" id="stage"></div>
+      <div id="xfer"></div>
       <div class="tip" id="tip"></div>
     </section>
 
@@ -208,6 +266,38 @@
     <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="11" r="4.5"/><path d="M3.5 27c.5-5 4-8 8.5-8s8 3 8.5 8"/><circle cx="22.5" cy="12" r="3.5"/><path d="M23 19.5c3.5.3 5.5 2.7 6 6.5"/></svg>成員</button>
 </nav>
 
+<div class="overlay" id="set-overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="set-title">
+    <h2 id="set-title">設定</h2>
+    <div class="field"><span class="lbl" id="mem-count"></span>
+      <ul class="chips" id="set-members"></ul></div>
+    <form id="mem-form" novalidate>
+      <div class="field"><label for="m-name">新成員名稱</label>
+        <div class="add-row"><input type="text" id="m-name" maxlength="4" placeholder="例如：小明" autocomplete="off"><button type="submit" class="btn-save">新增成員</button></div></div>
+      <div class="err" id="m-err" role="alert"></div>
+    </form>
+    <div class="note">新成員只會分攤加入之後新增的款項，之前的款項不變。</div>
+    <div class="actions" style="grid-template-columns:1fr"><button type="button" class="btn-cancel" id="set-close">完成</button></div>
+  </div>
+</div>
+
+<button class="fab" id="fab" type="button" aria-label="新增分帳款項">
+  <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M16 6v20M6 16h20"/></svg>
+</button>
+
+<div class="overlay" id="overlay" hidden>
+  <form class="sheet" id="form" role="dialog" aria-modal="true" aria-labelledby="form-title" novalidate>
+    <h2 id="form-title">新增分帳款項</h2>
+    <div class="field"><label for="f-item">項目</label><input type="text" id="f-item" maxlength="12" placeholder="例如：瓦斯費" autocomplete="off"></div>
+    <div class="field"><label for="f-amount">金額</label><div class="amount-wrap"><span>$</span><input type="number" id="f-amount" inputmode="numeric" min="1" max="1000000" step="1" placeholder="0"></div></div>
+    <div class="field"><label for="f-date">日期</label><input type="date" id="f-date"></div>
+    <div class="field"><span class="lbl">誰先墊</span>
+      <div class="payers" id="f-payers"></div></div>
+    <div class="err" id="f-err" role="alert"></div>
+    <div class="actions"><button type="button" class="btn-cancel" id="f-cancel">取消</button><button type="submit" class="btn-save">儲存</button></div>
+  </form>
+</div>
+
 <script>
   // 只使用範例資料（B3）：不登入、不連伺服器、不使用外部資源
   const EXPENSES = [
@@ -216,18 +306,22 @@
     { item: "電費",     date: "10/31", payer: "小桃", amount: 1500, icon: "bolt"  }
   ];
   const MEMBERS = ["小佩", "小萱", "小桃"];
+  EXPENSES.forEach(e => { e.split = MEMBERS.slice(); });   // 每筆款項記錄當時有哪些人分攤
+  const MAX_MEMBERS = 6;
 
   const money = n => "$" + Math.round(n).toLocaleString("en-US");
   const num   = n => Math.round(n).toLocaleString("en-US");
 
-  // ---- 結算：每人應分擔 = 總額 / 人數；欠最多的人先付給墊最多的人
+  // ---- 結算：每筆款項由「當時的分攤成員」平均分攤；欠最多的人先付給墊最多的人
   function settle(expenses, members) {
-    const total = expenses.reduce((s, e) => s + e.amount, 0);
-    const share = total / members.length;
-    const bal = members.map(m => ({ name: m,
-      v: expenses.filter(e => e.payer === m).reduce((s, e) => s + e.amount, 0) - share }));
-    const debtors   = bal.filter(b => b.v < -1e-9).sort((a, b) => a.v - b.v);
-    const creditors = bal.filter(b => b.v >  1e-9).sort((a, b) => b.v - a.v);
+    const bal = {}; members.forEach(m => { bal[m] = 0; });
+    expenses.forEach(e => {
+      bal[e.payer] += e.amount;
+      e.split.forEach(m => { bal[m] -= e.amount / e.split.length; });
+    });
+    const list = members.map(m => ({ name: m, v: bal[m] }));
+    const debtors   = list.filter(b => b.v < -1e-9).sort((a, b) => a.v - b.v);
+    const creditors = list.filter(b => b.v >  1e-9).sort((a, b) => b.v - a.v);
     const out = []; let i = 0, j = 0;
     while (i < debtors.length && j < creditors.length) {
       const pay = Math.min(-debtors[i].v, creditors[j].v);
@@ -307,54 +401,134 @@
 
   const CAT = '<svg viewBox="0 0 110 60"><ellipse cx="55" cy="44" rx="48" ry="15" fill="#fff"/><path d="M12 46c4-16 22-20 38-20s30 6 40 20z" fill="#fff"/><path d="M32 30c8-6 28-6 38 0 2 8-4 14-19 14S30 38 32 30z" fill="#fff" stroke="#e3dcee" stroke-width="1"/><path d="M33 30l-3-14 12 8zM69 30l3-14-12 8z" fill="#9a8fb0"/><path d="M33 30l-1-8 7 5zM69 30l1-8-7 5z" fill="#f6c2d0"/><path d="M34 29c4-6 10-8 17-8s13 2 17 8c-6 3-12 4-17 4s-11-1-17-4z" fill="#9a8fb0"/><path d="M42 35q3 3 6 0M54 35q3 3 6 0" stroke="#3a2a28" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M49 38l2 2 2-2z" fill="#f08aa4"/><ellipse cx="90" cy="46" rx="14" ry="7" fill="#9a8fb0"/></svg>';
 
-  // ---- 畫面
-  const total = EXPENSES.reduce((s, e) => s + e.amount, 0);
-  document.getElementById("total-home").textContent = num(total);
-  document.getElementById("total-rec").textContent  = money(total);
+  // ---- 成員外觀：前三位用原本的頭像，新成員自動配色
+  const KNOWN = {
+    "小佩": { key: "佩", ring: "#f6b9cb", soft: "#fdd9e4", ink: "#e4527f" },
+    "小萱": { key: "萱", ring: "#b9cdf4", soft: "#dbe6fb", ink: "#4b73d9" },
+    "小桃": { key: "桃", ring: "#cdbdf0", soft: "#e7defa", ink: "#6a4fb8" }
+  };
+  const EXTRA = [
+    { ring: "#9fdcca", soft: "#d9f3ea", ink: "#1f8f72", shirt: "#2fb391", hair: "#2f2a3a", style: 0 },
+    { ring: "#f6cf9b", soft: "#fdeccf", ink: "#b8710f", shirt: "#f0a030", hair: "#7a3f2a", style: 1 },
+    { ring: "#b7e0a1", soft: "#e5f5d8", ink: "#4a8a22", shirt: "#6cb43c", hair: "#3a2a2a", style: 0 }
+  ];
+  const themeOf = {};            // 成員名稱 -> 外觀
+  function themeFor(name) {
+    if (KNOWN[name]) return KNOWN[name];
+    if (!themeOf[name]) themeOf[name] = EXTRA[Object.keys(themeOf).length % EXTRA.length];
+    return themeOf[name];
+  }
+  function genAvatar(t) {
+    const sk = "#fde0cf", dk = "#2d2650";
+    const back = t.style
+      ? '<path d="M18 60C17 32 31 16 50 16s33 16 32 44c0 14-2 26-8 30L26 90c-6-4-8-16-8-30z" fill="' + t.hair + '"/><circle cx="80" cy="72" r="6" fill="' + t.hair + '"/>'
+      : '<path d="M22 54C22 28 34 17 50 17s28 11 28 37z" fill="' + t.hair + '"/>';
+    const front = t.style
+      ? '<path d="M28 48c2-15 11-21 22-21s20 6 22 21c-8-1-16-6-22-13-6 8-14 12-22 13z" fill="' + t.hair + '"/>'
+      : '<path d="M27 50c0-17 9-25 23-25s23 8 23 25c-6-4-14-9-23-9s-17 5-23 9z" fill="' + t.hair + '"/>';
+    return '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="' + t.soft + '"/>' +
+      '<path d="M14 100c2-19 17-27 36-27s34 8 36 27z" fill="' + t.shirt + '"/>' + back +
+      '<rect x="43" y="64" width="14" height="14" rx="5" fill="#f3c9b4"/>' +
+      '<ellipse cx="50" cy="53" rx="21" ry="23" fill="' + sk + '"/>' + front +
+      '<circle cx="41" cy="55" r="3" fill="' + dk + '"/><circle cx="59" cy="55" r="3" fill="' + dk + '"/>' +
+      '<circle cx="32" cy="64" r="3.8" fill="#f7a0a8" opacity=".55"/><circle cx="68" cy="64" r="3.8" fill="#f7a0a8" opacity=".55"/>' +
+      '<path d="M44 65q6 5 12 0" stroke="#c85b5b" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
+  }
+  const avatarOf = name => KNOWN[name] ? avatar(KNOWN[name].key) : genAvatar(themeFor(name));
 
-  document.getElementById("summary-items").innerHTML = EXPENSES.map(e =>
-    '<div class="sitem"><div class="ic" style="background:' + ICBG[e.icon] + '">' + ICON[e.icon] + '</div>' +
-    '<div class="nm">' + e.item + '</div><div class="am">' + money(e.amount) + '</div><div class="pay">（' + e.payer + '）</div></div>'
-  ).join("");
+  // ---- 畫面
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  ICON.tag = '<svg viewBox="0 0 32 32" fill="none" stroke="#7a5fc7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5h10l12 12-10 10L5 15z"/><circle cx="11" cy="11" r="1.8" fill="#7a5fc7"/></svg>';
+  ICBG.tag = "#e7defa";
+  const iconFor = name => /網|net|wifi/i.test(name) ? "wifi" : /清潔|洗|掃/.test(name) ? "spray" : /電/.test(name) ? "bolt" : "tag";
+
+  const W = 340, Hh = 300;
+  function positions(n) {
+    if (n === 3) return [[170, 52], [58, 192], [282, 192]];       // 草圖原本的三角排列
+    const cx = W / 2, cy = 148, rx = 122, ry = 100;
+    return Array.from({ length: n }, (_, i) => {
+      const a = (-90 + i * 360 / n) * Math.PI / 180;
+      return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)];
+    });
+  }
 
   function rowHTML(e) {
+    const t = themeFor(e.payer);
     return '<li><div class="ic" style="background:' + ICBG[e.icon] + '">' + ICON[e.icon] + '</div>' +
-      '<div class="nm2">' + e.item + '<small>' + e.date + '</small></div>' +
-      '<span class="payer p-' + e.payer + '">' + e.payer + ' 先墊</span>' +
+      '<div class="nm2">' + esc(e.item) + '<small>' + e.date + '</small></div>' +
+      '<span class="payer" style="background:' + t.soft + ';color:' + t.ink + '">' + esc(e.payer) + ' 先墊</span>' +
       '<div class="money">' + money(e.amount) + '</div></li>';
   }
-  document.getElementById("recent-list").innerHTML = EXPENSES.map(rowHTML).join("");
-  document.getElementById("all-list").innerHTML    = EXPENSES.map(rowHTML).join("");
 
-  // 結算圖：座標以 340 x 290 的舞台為基準
-  const POS = { 佩: [150, 62], 萱: [62, 175], 桃: [278, 172] };
-  const BUB = { 佩: [270, 52], 萱: [172, 240] };
-  const transfers = settle(EXPENSES, MEMBERS);
-  let arrows = '<svg class="arrows" viewBox="0 0 340 290"><defs>' +
-    '<marker id="ah-p" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10z" fill="#e4527f"/></marker>' +
-    '<marker id="ah-b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10z" fill="#4b73d9"/></marker></defs>' +
-    '<path d="M205 95Q250 105 262 128" stroke="#e4527f" stroke-width="5" fill="none" stroke-linecap="round" marker-end="url(#ah-p)" id="a佩" />' +
-    '<path d="M110 205Q170 205 230 190" stroke="#4b73d9" stroke-width="5" fill="none" stroke-linecap="round" marker-end="url(#ah-b)" id="a萱" /></svg>';
-  let html = arrows;
-  const used = {};
-  transfers.forEach(t => { used[t.from.slice(1)] = t; });
-  html = html.replace(/<path d="[^"]*"[^>]*id="a(.)" \/>/g, (m, k) => used[k] ? m : "");
-  html += '<span class="star" style="left:6%;top:36%">☆</span><span class="star" style="left:92%;top:55%">☆</span><span class="star" style="left:34%;top:80%">☆</span><span class="star" style="left:88%;top:16%">☆</span>';
-  MEMBERS.forEach(m => {
-    const k = m.slice(1), [x, y] = POS[k];
-    html += '<div class="mem m-' + k + '" style="left:' + (x/340*100) + '%;top:' + (y/290*100) + '%"><div class="av">' + avatar(k) + '</div><span class="tag">' + m + '</span></div>';
-  });
-  transfers.forEach(t => {
-    const k = t.from.slice(1), [x, y] = BUB[k];
-    html += '<div class="bubble b-' + k + '" style="left:' + (x/340*100) + '%;top:' + (y/290*100) + '%"><div class="who">' + t.from + ' → ' + t.to + '</div><div class="amt">' + money(t.amount) + '</div></div>';
-  });
-  document.getElementById("stage").innerHTML = html;
-  document.getElementById("tip").innerHTML = '<span class="cat">' + CAT + '</span><span>只需 <b>' + transfers.length + '</b> 筆轉帳，輕鬆結清！</span><span class="heart">♥</span>';
+  function render() {
+    const total = EXPENSES.reduce((s, e) => s + e.amount, 0);
+    document.getElementById("total-home").textContent = num(total);
+    document.getElementById("total-rec").textContent  = money(total);
 
-  document.getElementById("member-list").innerHTML = MEMBERS.map(m => {
-    const k = m.slice(1), c = {佩:"#f6b9cb",萱:"#b9cdf4",桃:"#cdbdf0"}[k];
-    return '<li><div class="av" style="border-color:' + c + '">' + avatar(k) + '</div>' + m + '</li>';
-  }).join("");
+    document.getElementById("summary-items").innerHTML = EXPENSES.map(e =>
+      '<div class="sitem"><div class="ic" style="background:' + ICBG[e.icon] + '">' + ICON[e.icon] + '</div>' +
+      '<div class="nm">' + esc(e.item) + '</div><div class="am">' + money(e.amount) + '</div><div class="pay">（' + esc(e.payer) + '）</div></div>'
+    ).join("");
+    document.getElementById("recent-list").innerHTML = EXPENSES.slice(0, 3).map(rowHTML).join("");
+    document.getElementById("all-list").innerHTML    = EXPENSES.map(rowHTML).join("");
+
+    // 結算圖
+    const transfers = settle(EXPENSES, MEMBERS).filter(t => Math.round(t.amount) >= 1);
+    const P = positions(MEMBERS.length), pos = {}; MEMBERS.forEach((m, i) => { pos[m] = P[i]; });
+    const cx = P.reduce((s, p) => s + p[0], 0) / P.length, cy = P.reduce((s, p) => s + p[1], 0) / P.length;
+    const dense = MEMBERS.length >= 4, useBubbles = transfers.length <= 2, small = false;
+    let defs = "", paths = "", bubbles = "", html = "";
+    MEMBERS.forEach((m, i) => {
+      defs += '<marker id="ah-' + i + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10z" fill="' + themeFor(m).ink + '"/></marker>';
+    });
+    transfers.forEach(t => {
+      const p1 = pos[t.from], p2 = pos[t.to], ci = MEMBERS.indexOf(t.from), col = themeFor(t.from).ink;
+      const dx = p2[0] - p1[0], dy = p2[1] - p1[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+      const t1 = dense ? 33 : 44, t2 = dense ? 40 : 50;
+      const sx = p1[0] + ux * t1, sy = p1[1] + uy * t1, ex = p2[0] - ux * t2, ey = p2[1] - uy * t2;
+      const mx = (sx + ex) / 2, my = (sy + ey) / 2;
+      let ax = mx - cx, ay = my - cy; const al = Math.hypot(ax, ay) || 1; ax /= al; ay /= al;
+      const bend = useBubbles ? 22 : 10;
+      paths += '<path d="M' + sx + ' ' + sy + 'Q' + (mx + ax * bend) + ' ' + (my + ay * bend) + ' ' + ex + ' ' + ey +
+               '" stroke="' + col + '" stroke-width="' + (useBubbles ? 5 : 3.5) + '" fill="none" stroke-linecap="round" marker-end="url(#ah-' + ci + ')"/>';
+      const off = small ? 20 : 66;
+      const bx = Math.min(W - 50, Math.max(50, mx + ax * off)), by = Math.min(Hh - 30, Math.max(30, my + ay * off));
+      const th = themeFor(t.from);
+      if (useBubbles) bubbles += '<div class="bubble' + (small ? ' sm' : '') + '" style="left:' + (bx / W * 100) + '%;top:' + (by / Hh * 100) +
+                 '%;background:' + th.soft + ';color:#3a3358"><div class="who">' + esc(t.from) + ' → ' + esc(t.to) +
+                 '</div><div class="amt" style="color:' + th.ink + '">' + money(t.amount) + '</div></div>';
+    });
+    html += '<svg class="arrows" viewBox="0 0 ' + W + ' ' + Hh + '"><defs>' + defs + '</defs>' + paths + '</svg>';
+    MEMBERS.forEach(m => {
+      const [x, y] = pos[m], th = themeFor(m);
+      html += '<div class="mem" style="left:' + (x / W * 100) + '%;top:' + (y / Hh * 100) + '%"><div class="av" style="border-color:' + th.ring + '">' +
+              avatarOf(m) + '</div><span class="tag" style="background:' + th.soft + '">' + esc(m) + '</span></div>';
+    });
+    html += bubbles;
+    if (!transfers.length) html += '<div class="done">目前已結清 🎉</div>';
+    document.getElementById("stage").innerHTML = html;
+    document.getElementById("stage").className = "stage" + (dense ? " dense" : "");
+    document.getElementById("xfer").innerHTML = !useBubbles
+      ? '<ul class="xfer-list">' + transfers.map(t => '<li><span>' + esc(t.from) + ' → ' + esc(t.to) + '</span><span style="color:' + themeFor(t.from).ink + '">' + money(t.amount) + '</span></li>').join("") + '</ul>' : "";
+    document.getElementById("tip").innerHTML = transfers.length
+      ? '<span class="cat">' + CAT + '</span><span>只需 <b>' + transfers.length + '</b> 筆轉帳，輕鬆結清！</span><span class="heart">♥</span>'
+      : '<span class="cat">' + CAT + '</span><span>不需要轉帳，已經結清！</span><span class="heart">♥</span>';
+
+    renderMembers();
+  }
+
+  function renderMembers() {
+    document.getElementById("member-list").innerHTML = MEMBERS.map(m => {
+      const th = themeFor(m);
+      return '<li><div class="av" style="border-color:' + th.ring + '">' + avatarOf(m) + '</div>' + esc(m) + '</li>';
+    }).join("");
+    document.getElementById("set-members").innerHTML = MEMBERS.map(m => {
+      const th = themeFor(m);
+      return '<li style="background:' + th.soft + ';color:' + th.ink + '"><div class="av" style="border-color:' + th.ring + '">' + avatarOf(m) + '</div>' + esc(m) + '</li>';
+    }).join("");
+    document.getElementById("mem-count").textContent = "目前成員（" + MEMBERS.length + " / " + MAX_MEMBERS + "）";
+  }
+  render();
 
   // ---- 切換畫面
   const views = { home: document.getElementById("home"), records: document.getElementById("records"), members: document.getElementById("members") };
@@ -363,11 +537,63 @@
     document.querySelectorAll("nav.bar button").forEach(b => {
       if (b.dataset.view === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
+    document.getElementById("fab").hidden = v === "members";
     window.scrollTo(0, 0);
   }
   document.querySelectorAll("nav.bar button").forEach(b => b.addEventListener("click", () => show(b.dataset.view)));
   document.getElementById("see-all").addEventListener("click", () => show("records"));
   document.getElementById("logo-home").addEventListener("click", () => show("home"));
+
+  // ---- 新增分帳款項
+  const overlay = document.getElementById("overlay"), form = document.getElementById("form"),
+        fItem = document.getElementById("f-item"), fAmount = document.getElementById("f-amount"),
+        fDate = document.getElementById("f-date"), fErr = document.getElementById("f-err");
+  function todayISO() { const d = new Date(), p = n => String(n).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); }
+  function openForm() {
+    document.getElementById("f-payers").innerHTML = MEMBERS.map((m, i) => {
+      const th = themeFor(m);
+      return '<label><input type="radio" name="payer" value="' + esc(m) + '"' + (i === 0 ? " checked" : "") + '><span style="background:' + th.soft + ';color:' + th.ink + '">' + esc(m) + '</span></label>';
+    }).join("");
+    form.reset(); fDate.value = todayISO(); fErr.textContent = "";
+    overlay.hidden = false; setTimeout(() => fItem.focus(), 50);
+  }
+  function closeForm() { overlay.hidden = true; }
+  document.getElementById("fab").addEventListener("click", openForm);
+  document.getElementById("f-cancel").addEventListener("click", closeForm);
+  overlay.addEventListener("click", e => { if (e.target === overlay) closeForm(); });
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const item = fItem.value.trim(), amount = Number(fAmount.value), date = fDate.value;
+    const payer = (form.querySelector('input[name=payer]:checked') || {}).value;
+    if (!item)                                   { fErr.textContent = "請輸入項目名稱"; fItem.focus(); return; }
+    if (!fAmount.value || !(amount >= 1))        { fErr.textContent = "請輸入大於 0 的金額"; fAmount.focus(); return; }
+    if (!Number.isInteger(amount))               { fErr.textContent = "金額請輸入整數"; fAmount.focus(); return; }
+    if (amount > 1000000)                        { fErr.textContent = "金額太大了，請確認一下"; fAmount.focus(); return; }
+    if (!date)                                   { fErr.textContent = "請選擇日期"; fDate.focus(); return; }
+    EXPENSES.unshift({ item, date: date.slice(5).replace("-", "/"), payer, amount, icon: iconFor(item), split: MEMBERS.slice() });
+    render(); closeForm(); show("home");
+  });
+
+  // ---- 設定：新增成員
+  const setOverlay = document.getElementById("set-overlay"), mName = document.getElementById("m-name"), mErr = document.getElementById("m-err");
+  document.getElementById("gear").addEventListener("click", () => { mName.value = ""; mErr.textContent = ""; setOverlay.hidden = false; });
+  document.getElementById("set-close").addEventListener("click", () => { setOverlay.hidden = true; });
+  setOverlay.addEventListener("click", e => { if (e.target === setOverlay) setOverlay.hidden = true; });
+  document.getElementById("mem-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = mName.value.trim();
+    if (!name)                          { mErr.textContent = "請輸入成員名稱"; mName.focus(); return; }
+    if (MEMBERS.includes(name))         { mErr.textContent = "已經有「" + name + "」了，請換一個名稱"; mName.focus(); return; }
+    if (MEMBERS.length >= MAX_MEMBERS)  { mErr.textContent = "最多只能有 " + MAX_MEMBERS + " 位成員"; return; }
+    MEMBERS.push(name); themeFor(name);
+    mName.value = ""; mErr.textContent = "";
+    render();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if (!overlay.hidden) closeForm(); else if (!setOverlay.hidden) setOverlay.hidden = true;
+  });
 </script>
 </body>
 </html>
